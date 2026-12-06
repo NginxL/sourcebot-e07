@@ -36,6 +36,12 @@ This wizard walks you through indexing your repos, optionally configuring a lang
 
 For manual setup, use [Docker Compose](https://docs.sourcebot.dev/docs/deployment/docker-compose) or the [Helm chart](https://github.com/sourcebot-dev/sourcebot-helm-chart). Check out our [docs](https://docs.sourcebot.dev/) for more info on how to configure Sourcebot. 
 
+## Code host rate limits
+
+Connection syncs use your code host token to discover repositories and read repository metadata. API usage grows with the number of organizations, users, and repositories in a connection and with sync frequency. Use a token dedicated to Sourcebot so usage is easier to monitor and the token can be rotated or revoked independently.
+
+If GitHub reports a rate-limit error, check the [current limit and reset time](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api#checking-the-status-of-your-rate-limit). To reduce usage, index explicit repositories instead of every repository in a large organization, narrow the connection with its topic, fork, archived, size, and exclusion filters, and reduce the sync frequency when your deployment allows it. See GitHub's [REST API rate limit documentation](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) for token- and plan-specific limits.
+
 ## Code Context for Agents
 
 Your agent can use [Sourcebot MCP](https://docs.sourcebot.dev/docs/features/mcp-server) to search repos you haven't checked out locally. For example, it can find callers of an API in other services or read the implementation for dependencies that you don't have checked out locally.
