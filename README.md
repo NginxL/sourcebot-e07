@@ -69,6 +69,14 @@ Try it: [explore an example Ask Sourcebot conversation](https://app.sourcebot.de
 Try both in the [public demo](https://app.sourcebot.dev). See [pricing](https://www.sourcebot.dev/pricing) for plan details.
 
 
+## Code host API rate limits
+
+Connection syncs, permission syncs, and code-host tools can consume API requests using the credential configured for that connection. A high number of organizations, repositories, branches, or concurrent sync jobs can reach the code host's rate limit even when Git operations themselves succeed.
+
+Use a read-only, least-privilege credential and limit the connection to the repositories you need. For GitHub, a GitHub App or fine-grained personal access token can be scoped more narrowly than a classic token. Monitor the code host's rate-limit response headers and guidance, including [GitHub's REST API rate limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api) and [GitHub's API terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#h-api-terms).
+
+If sync-related API usage is too high, reduce the connection scope or sync concurrency, or increase the connection and permission-sync intervals in the [configuration file](https://docs.sourcebot.dev/docs/configuration/config-file#settings). See the [GitHub connection guide](https://docs.sourcebot.dev/docs/connections/github) for credential setup and the rate-limit behavior of pull request tools.
+
 ## Feedback
 
 [Report a bug or request a feature](https://github.com/sourcebot-dev/sourcebot/issues/new/choose).
